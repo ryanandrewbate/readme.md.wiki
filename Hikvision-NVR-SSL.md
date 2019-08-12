@@ -35,9 +35,27 @@ Until a script is created, use a dedicated application for sending HTTP requests
 
 #### Create Certificate Signing Request
 
+Prepare CSR generation data:
+```
+<CertificateReq version="1.0" xmlns="urn:psialliance-org">
+    <id>1</id>
+    <SubjectDN>
+      <countryName>GB</countryName>
+      <stateOrProvinceName>[Greater London]</stateOrProvinceName>
+      <localityName>[London]</localityName>
+      <organizationName>[org name]</organizationName>
+      <organizationUnitName>[org unit]</organizationUnitName>	
+      <commonName>[hostname]</commonName>
+      <email>youremail@gmail.com</email>
+  </SubjectDN>
+  <validity>3650</validity>
+</CertificateReq>
+```
+
+
 | Method | Endpoint                                      | Headers                                          | Content                                                      |
 | ------ | --------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------ |
-| PUT    | /ISAPI/Security/serverCertificate/certSignReq | `Content-Type: application/xml; charset="UTF-8"` | `<CertificateReq version="1.0" <br/>    xmlns="urn:psialliance-org"><br/>    <id>100</id><br/>    <SubjectDN><br/>        <countryName>GB</countryName><br/>        <stateOrProvinceName>Greater London</stateOrProvinceName><br/>        <localityName>London</localityName><br/>        <organizationName>SANTI</organizationName><br/>        <organizationUnitName>Stratford</organizationUnitName><br/>        <commonName>stratford.santirestaurant.com</commonName><br/>        <email>info@santirestaurant.com</email><br/>    </SubjectDN><br/>    <validity>3650</validity><br/></CertificateReq>` |
+| PUT    | /ISAPI/Security/serverCertificate/certSignReq | `Content-Type: application/xml; charset="UTF-8"` | *CSR data from previous step* |
 
 Then download the CSR file contents:
 
